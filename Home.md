@@ -1,4 +1,3 @@
-![InstaPy](http://imgur.com/a/hAGaY)
 <img src="http://i.imgur.com/9ZjtveL.png" width="150" align="right">
 
 [![GitHub license](https://img.shields.io/github/license/mashape/apistatus.svg)](https://github.com/timgrossmann/InstaPy/blob/master/LICENSE)
