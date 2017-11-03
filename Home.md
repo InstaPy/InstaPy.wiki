@@ -12,15 +12,23 @@
 
 ### What is InstaPy ?
 
-InstaPy is a group of people leaded by Tim Grossmann (autor) that helps each other to develop this Instagram automation tool.
+InstaPy is a group of people leaded by Tim Grossmann (author) that helps each other to develop this Instagram automation tool. 
+InstaPy itself is a very customisable bot that can be used for either personal or brand accounts to increase interaction with targeted users (e.g. by Tags or Locations) to increase the presence.
 
 ### Who is InstaPy ?
 
-People all around the world like you and me that likes to code/doc/use InstaPy. Everyday these people are working together to improve it, feel part of it when coding, suggesting, documenting and talking about the tool.
+People all around the world like **You** and me that likes to code/doc/use InstaPy. Everyday these people are working together to improve it, feel part of it when coding, suggesting, documenting and talking about the tool.
 
 ### How does InstaPy survives ?
 
-We need your help here Tim.
+InstaPy itself is completely OpenSource, this means that everyone can use it for free.
+However, this does also mean, that no single person can maintain this on his own, that's were **You**, the community come into place.
+This project will only survive as long as there are people who use it and help fix bugs, add documentation and contribute new amazing features.
+
+Even if you're not into coding, you might find that the description of one of the features of InstaPy is not understandable... Easy, simply extend it and create a Pull Request.
+
+This project heavily relies on developers that put their free time into improving this tool.
+It therefore would be really nice if you, in case you want some feature added, used [BountySource](https://www.bountysource.com/teams/instapy) to at least reimburse the developers in some little way and show them your respect for doing that.
 
 ### How to propose a Feature Request ?
 
@@ -30,7 +38,7 @@ Do you have a good idea ? Let's discuss about it, open an [Issue](https://github
 
 ### What is BountySource ?
 
-Bountysource is the funding platform for open-source software. Users can improve the open-source projects they love by creating/collecting bounties and pledging to fundraisers.
+[Bountysource](https://www.bountysource.com/teams/instapy) is the funding platform for open-source software. Users can improve the open-source projects they love by creating/collecting bounties and pledging to fundraisers.
 
 **How Bounties work:**
 
