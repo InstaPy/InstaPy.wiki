@@ -8,7 +8,7 @@
 * [How to propose a Feature Request ?](#how-to-propose-a-feature-request-)
 * [What is BountySource ?](#what-is-bountysource-)
 * [Feature Requests needing help](#feature-requests-needing-help)
-* [Let's talk about it ?](#lets)
+* [Let's talk about it ?](#lets-talk-about-it-)
 
 ### What is InstaPy ?
 
