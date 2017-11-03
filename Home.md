@@ -8,6 +8,7 @@
 * [How to propose a Feature Request ?](#how-to-propose-a-feature-request-)
 * [What is BountySource ?](#what-is-bountysource-)
 * [Feature Requests needing help](#feature-requests-needing-help)
+* [Let's talk about it ?](#lets)
 
 ### What is InstaPy ?
 
@@ -81,8 +82,6 @@ Bountysource is the funding platform for open-source software. Users can improve
 | [Feature Dump - Interesting ideas](https://github.com/timgrossmann/InstaPy/issues/820) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZHZRQHSCE82FRT3ZQEYQAB/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZHZRQHSCE82FRT3ZQEYQAB/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZHZRQHSCE82FRT3ZQEYQAB/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZHZRQHSCE82FRT3ZQEYQAB/Bad%20Idea/vote) | [timgrossmann](https://github.com/timgrossmann) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
 | [InstaPy statistics](https://github.com/timgrossmann/InstaPy/issues/839) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZE5ZXVPA6XXZEY1JHYCTBY/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZE5ZXVPA6XXZEY1JHYCTBY/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZE5ZXVPA6XXZEY1JHYCTBY/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZE5ZXVPA6XXZEY1JHYCTBY/Bad%20Idea/vote) | [converge](https://github.com/converge) | ![high](https://i.imgur.com/Y9tr9YI.png) | 90% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
 
-#### Icons:
-+ ![low](https://i.imgur.com/NlhVqGe.png)
-+ ![medium](https://i.imgur.com/y8HJnCS.png)
-+ ![high](https://i.imgur.com/Y9tr9YI.png)
-+ ![bountysource](https://i.imgur.com/sMAcaqL.png)
+### Let's talk about it ?
+
+Slack Workspace: [![Slack Workspace](https://i.imgur.com/V3sBWiq.png)](https://join.slack.com/t/instapy/shared_invite/enQtMjYzNTgwMDg3MDEyLTk2NWI0MjY2MTVjYmM2NjFlYjVmMmE0ZjU1OGQ0OWM2MTQwOTc1NTIyOGVhZDEwMTFkYzFmODE5ZWIxZjhjMTQ)
