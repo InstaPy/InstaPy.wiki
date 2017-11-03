@@ -1,226 +1,88 @@
-# **InstaPy**
-<img src="http://i.imgur.com/9ZjtveL.png" width="150" align="right">
-
-[![GitHub license](https://img.shields.io/github/license/mashape/apistatus.svg)](https://github.com/timgrossmann/InstaPy/blob/master/LICENSE)
-[![built with Selenium](https://img.shields.io/badge/built%20with-Selenium-red.svg)](https://github.com/SeleniumHQ/selenium)
-[![built with Python3](https://img.shields.io/badge/built%20with-Python3-green.svg)](https://www.python.org/)
-
-### [Read about how it works on Medium](https://medium.freecodecamp.com/my-open-source-instagram-bot-got-me-2-500-real-followers-for-5-in-server-costs-e40491358340)
-### [Check out the talk](https://twitter.com/timigrossmann/status/869222353166839812)
-
-### Instagram Like, Comment and Follow Automation Script
-
-> Automation Script for “farming” Likes, Comments and Followers on Instagram.  
-
-Implemented in Python using the Selenium module.
-
-#### Example
-
-```python
-from instapy import InstaPy
-
-InstaPy(username='test', password='test')\
-  .login()\
-  .set_do_comment(True, percentage=10)\
-  .set_comments(['Cool!', 'Awesome!', 'Nice!'])\
-  .set_dont_include(['friend1', 'friend2', 'friend3'])\
-  .set_dont_like(['food', 'girl', 'hot'])\
-  .set_ignore_if_contains(['pizza'])\
-  .like_by_tags(['dog', '#cat'], amount=100)\
-  .end()
-```
-## It’s easy to use and the built in delays prevent your account from getting banned. (Just make sure you don't like 1000s of post/day)
-
-### Getting started
-
-#### You need to have [Python](https://www.python.org/downloads/) 2.7 or 3.6 installed. Setted up path for PY command. Installed [Selenium](http://selenium-python.readthedocs.io/) and [pyvirtualdriver](https://pypi.python.org/pypi/PyVirtualDisplay).
-
-#### Make sure to get the right ```chromedriver``` for your system from here: [https://sites.google.com/a/chromium.org/chromedriver/downloads](https://sites.google.com/a/chromium.org/chromedriver/downloads). Just put it in ```/assets```.
-
-> If you're not too familiar with code and you're working on Windows, try out this tool to set up the settings: [InstaPy Windows GUI](https://github.com/Nemixalone/GUI-tool-for-InstaPy-script)
-
-```bash
-cd InstaPy
-pip install .
-```
-
-or
-
-```bash
-cd InstaPy
-python setup.py install
-```
-
-If you want the script to get the username and password for your environment, you can do:
-
-```
-export INSTA_USER="<Your username>"
-export INSTA_PW="<Your password>"
-```
----
-
-```python
-from instapy import InstaPy
-
-#if you don't provide arguments, the script will look for INSTA_USER and INSTA_PW in the environment
-
-session = InstaPy(username='test', password='test')
-session.login()
-
-#likes specified amount of posts for each hashtag in the array (the '#' is optional)
-#in this case: 100 dog-posts and 100 cat-posts
-session.like_by_tags(['#dog', 'cat'], amount=100)
-
-#gets tags from image passed as instagram-url and likes specified amount of images for each tag
-session.like_from_image(url='www.instagram.com/p/BSrfITEFUAM/', amount=100)
-
-#likes 50 photos of other animals
-
-session.like_by_tags(['#animals'], amount=50, media='Photo')
-session.like_from_image(url='www.instagram.com/image', amount=50, media='Photo')
-
-#likes 15 videos of cats
-
-session.like_by_tags(['#cat'], amount=15, media='Video')
-session.like_from_image(url='www.instagram.com/image', amount=15, media='Video')
-
-session.end()
-```
-
-##### Restricting Likes
-
-```python
-#completely ignore liking images from certain users
-
-session.set_ignore_users(['random_user', 'another_username'])
-```
-
-
-`.set_dont_like` searches the description and owner comments for hashtags and won't like the image if one of those hashtags are in there
-
-You have 4 options to exclude posts from your InstaPy session:
-* words starting with `#` will match only exact hashtags (e. g. `#cat` matches `#cat`, but not `#catpic`)
-* words starting with `[` will match all hashtags starting with your word (e. g. `[cat` matches `#catpic`, `#caturday` and so on)
-* words starting with `]` will match all hashtags ending with your word (e. g. `]cat` matches `#mycat`, `#instacat` and so on)
-* words without these prefixes will match all hashtags that contain your word regardless if it is placed at the beginning, middle or end of the hashtag (e. g. `cat` will match `#cat`, `#mycat`, `#caturday`, `#rainingcatsanddogs` and so on)
-
-```python
-session.set_dont_like('#exactmatch', '[startswith', ']endswith', 'broadmatch')
-```
-##### Ignoring Restrictions
-
-```python
-#will ignore the don't like if the description contains
-# one of the given words
-
-session.set_ignore_if_contains(['glutenfree', 'french', 'tasty'])
-```
-
-##### Commenting
-
-```python
-#default enabled=False, ~ every 4th image will be commented on
-
-session.set_do_comment(enabled=True, percentage=25)
-session.set_comments(['Awesome', 'Really Cool', 'I like your stuff'])
-
-# you can also set comments for specific media types (Photo / Video)
-session.set_comments(['Nice shot!'], media='Photo')
-session.set_comments(['Great Video!'], media='Video')
-```
-
-> **Emoji Support**  
->
-> You can use Unicode characters (like Emoji) in your comments, but there are some limitations.
-> 1. You can use only Unicode characters with no more than 4 characters and you have to use the unicode code (e. g. ```\u1234```). You find a list of emoji with unicode codes on [Wikipedia](https://en.wikipedia.org/wiki/Emoji#Unicode_blocks), but there is also a list of working emoji in ```/assets```  
->
-> 2. You have to convert your comment to Unicode. This can safely be done by adding an u in front of the opening apostrophe: ```u'\u1234 some comment'```
-
-##### Following
-
-```python
-#default enabled=False, follows ~ every 10th user from the images, times=1 (only follows a user once (if unfollowed again))
-
-session.set_do_follow(enabled=True, percentage=10, times=2)
-```
-
-##### Following by a list
-
-```python
-#follows each account from a list of instagram nicknames (only follows a user once (if unfollowed again))
-# would be useful for the precise targeting. For example, if one needs to get followbacks from followers of a chosen account/group of accounts.
-
-accs = ['therock','natgeo']
-session.follow_by_list(accs, times=1)
-```
-
-##### Excluding friends
-
-```python
-#will prevent commenting on and unfollowing your good friends (the images will still be liked)
-
-session.set_dont_include(['friend1', 'friend2', 'friend3'])
-```
-
-##### Interactions based on the number of followers a user has
-
-```python
-#This is used to check the number of followers a user has and if this number exceeds the number set then no further interaction happens
-
-session.set_upper_follower_count(limit = 250)
-```
-
-```python
-#This is used to check the number of followers a user has and if this number does not pass the number set then no further interaction happens
-
-session.set_lower_follower_count(limit = 1)
-```
-
-##### Unfollowing
-
-```python
-#unfollows 10 of the accounts you're following -> instagram will only unfollow 10 before you'll be 'blocked for 10 minutes' (if you enter a higher number than 10 it will unfollow 10, then wait 10 minutes and will continue then)
-
-session.unfollow_users(amount=10)
-```
-
-##### Follow/Unfollow/exclude not working?
-If you notice that one or more of the above functionalities are not working as expected - e.g. you have specified:
-```python
-session.set_do_follow(enabled=True, percentage=10, times=2)
-```
-but none of the profiles are being followed - or any such functionality is misbehaving - then one thing you should check is the position/order of such methods in your script. Essentially, all the ```set_*``` methods have to be before ```like_by_tags``` or ```unfollow```. This is also implicit in all the exmples and quickstart.py
-
-##### Running on a server ?
-
-```python
-#you can use the nogui parameter to use a virtual display
-
-session = InstaPy(username='test', password='test', nogui=True)
-```
-
-### Running it with Docker
-
-#### Build the Image
-
-Make sure to use the `nogui` feature:
-```python
-#you can use the nogui parameter to use a virtual display
-
-session = InstaPy(username='test', password='test', nogui=True)
-```
-
-You first need to build the image by running this in the Terminal:
-```bash
-docker build -t instapy .
-```
-
-#### Run in a Container
-
-After the build succeeded, you can simply run the container with:
-```bash
-docker run --name=instapy -e INSTA_USER=<your-user> -e INSTA_PW=<your-pw> -d instapy
-```
-
----
-###### Have Fun & Feel Free to report any issues
+<p align="center">
+<img src="https://i.imgur.com/sJzfZsL.jpg" width="300">
+</p>
+
+* [What is InstaPy ?](#what-is-instapy-)
+* [Who makes InstaPy ? ](#who-makes-instapy-)
+* [How does InstaPy survives ?](#how-doesInstaPy-survives-)
+* [How to propose a Feature Request ?](#how-to-propose-a-feature-request-)
+* [What is BountySource ?](#what-is-bountysource-)
+* [Feature Requests needing help](#feature-requests-needing-help)
+
+### What is InstaPy ?
+
+InstaPy is a group of people leaded by Tim Grossmann (autor) that helps each other to develop this Instagram automation tool.
+
+### Who is InstaPy ?
+
+People all around the world like you and me that likes to code/doc/use InstaPy. Everyday these people are working together to improve it, feel part of it when coding, suggesting, documenting and talking about the tool.
+
+### How does InstaPy survives ?
+
+We need your help here Tim.
+
+### How to propose a Feature Request ?
+
+Do you have a good idea ? Let's discuss about it, open an [Issue](https://github.com/timgrossmann/InstaPy/issues) and detail your idea! Simon Sinek have a good approach to help us when thinking about something value.
+
+![start-with-why](https://i.imgur.com/vUkqMXE.jpg)
+
+### What is BountySource ?
+
+Bountysource is the funding platform for open-source software. Users can improve the open-source projects they love by creating/collecting bounties and pledging to fundraisers.
+
+**How Bounties work:**
+
+1. Users fund bounties on open issues or feature requests they want to see addressed.
+2. Developers create solutions which closes the issue and claim the bounty on Bountysource.
+3. Backers can accept or reject the claim.
+4. If accepted, Bountysource pays the bounty to the developer.
+
+### Feature Requests needing help
+| Feature Request | Author | Priority | Status |
+|---|---|---|---|
+| [Install InstaPy through pip install instapy](https://github.com/timgrossmann/InstaPy/issues/13) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKZ57WE297BJTWA7QSHAS3/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKZ57WE297BJTWA7QSHAS3/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKZ57WE297BJTWA7QSHAS3/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKZ57WE297BJTWA7QSHAS3/Bad%20Idea/vote) |  [timgrossmann](https://github.com/timgrossmann) |![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Language support](https://github.com/timgrossmann/InstaPy/issues/65) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKYJWQ5EA2V96Y05JTK9QB/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKYJWQ5EA2V96Y05JTK9QB/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKYJWQ5EA2V96Y05JTK9QB/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKYJWQ5EA2V96Y05JTK9QB/Bad%20Idea/vote) |  [tibor](https://github.com/tibor)  | ![low](https://i.imgur.com/Y9tr9YI.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Making the bot harder to identify](https://github.com/timgrossmann/InstaPy/issues/89) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKY287ZAYVBQ41HC4WPECA/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKY287ZAYVBQ41HC4WPECA/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKY287ZAYVBQ41HC4WPECA/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKY287ZAYVBQ41HC4WPECA/Bad%20Idea/vote) |  [AlainPilon](https://github.com/AlainPilon) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Switch from Clarifai API v1 to v2](https://github.com/timgrossmann/InstaPy/issues/97) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKWWN3PXNHK6B5C1Y58F9R/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKWWN3PXNHK6B5C1Y58F9R/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKWWN3PXNHK6B5C1Y58F9R/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKWWN3PXNHK6B5C1Y58F9R/Bad%20Idea/vote) |  [timgrossmann](https://github.com/timgrossmann) | ![high](https://i.imgur.com/Y9tr9YI.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Create specific logs for each InstaPy file](https://github.com/timgrossmann/InstaPy/issues/225) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKT3MBBS86BATJR1972G24/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKT3MBBS86BATJR1972G24/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKT3MBBS86BATJR1972G24/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKT3MBBS86BATJR1972G24/Bad%20Idea/vote) |  [tibor](https://github.com/tibor) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Modify User Agents for advanced Instagram features](https://github.com/timgrossmann/InstaPy/issues/236) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKSFVM4QJW87P91CW4E5GA/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKSFVM4QJW87P91CW4E5GA/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKSFVM4QJW87P91CW4E5GA/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKSFVM4QJW87P91CW4E5GA/Bad%20Idea/vote) |  [tibor](https://github.com/tibor) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Auto updater for InstaPy](https://github.com/timgrossmann/InstaPy/issues/237) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKRYM3XD3KA060XFQ4F3G4/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKRYM3XD3KA060XFQ4F3G4/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKRYM3XD3KA060XFQ4F3G4/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKRYM3XD3KA060XFQ4F3G4/Bad%20Idea/vote) |  [tibor](https://github.com/tibor) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [like_back?](https://github.com/timgrossmann/InstaPy/issues/241) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKQE3F24MXFFRH2ZPFJ3T8/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKQE3F24MXFFRH2ZPFJ3T8/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKQE3F24MXFFRH2ZPFJ3T8/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKQE3F24MXFFRH2ZPFJ3T8/Bad%20Idea/vote) |  [sunnypatel165](https://github.com/sunnypatel165) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Lower/upper limits should not be counted in the total number of likes?](https://github.com/timgrossmann/InstaPy/issues/243) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKPBZGAFY4698J7VGJZ7Y2/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKPBZGAFY4698J7VGJZ7Y2/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKPBZGAFY4698J7VGJZ7Y2/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKPBZGAFY4698J7VGJZ7Y2/Bad%20Idea/vote) |  [sunnypatel165](https://github.com/sunnypatel165) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Comment limit for particular user](https://github.com/timgrossmann/InstaPy/issues/244) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKNNFKP68AFJ3H1XZX72M0/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKNNFKP68AFJ3H1XZX72M0/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKNNFKP68AFJ3H1XZX72M0/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKNNFKP68AFJ3H1XZX72M0/Bad%20Idea/vote) |  [CodeMaster1](https://github.com/CodeMaster1) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Feature Request for Following](https://github.com/timgrossmann/InstaPy/issues/247) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKN2AFST4V1XAPPZW6QR8Z/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKN2AFST4V1XAPPZW6QR8Z/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKN2AFST4V1XAPPZW6QR8Z/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKN2AFST4V1XAPPZW6QR8Z/Bad%20Idea/vote) |  [deronsizemore](https://github.com/deronsizemore) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Unfollow oldest followed accounts first?](https://github.com/timgrossmann/InstaPy/issues/248) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKMD7FTZQETVP1P0F2RZCM/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKMD7FTZQETVP1P0F2RZCM/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKMD7FTZQETVP1P0F2RZCM/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKMD7FTZQETVP1P0F2RZCM/Bad%20Idea/vote) |  [deronsizemore](https://github.com/deronsizemore) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Limit daily count of follows/likes](https://github.com/timgrossmann/InstaPy/issues/254) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKAVA8G8KAT8SYC73ZA6X7/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKAVA8G8KAT8SYC73ZA6X7/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKAVA8G8KAT8SYC73ZA6X7/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKAVA8G8KAT8SYC73ZA6X7/Bad%20Idea/vote) |  [mattdeveluk](https://github.com/mattdeveluk) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Follow, like or comment if post matches more than one hashtag](https://github.com/timgrossmann/InstaPy/issues/270) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKA8DF1NH1PCPYZJZWKE8P/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKA8DF1NH1PCPYZJZWKE8P/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKA8DF1NH1PCPYZJZWKE8P/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZKA8DF1NH1PCPYZJZWKE8P/Bad%20Idea/vote) |  [arisanguinetti](https://github.com/arisanguinetti) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [The clarafi module. How can i use it for profile pic?](https://github.com/timgrossmann/InstaPy/issues/357) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK9JJZ1BT44ZME2RXJKBVR/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK9JJZ1BT44ZME2RXJKBVR/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK9JJZ1BT44ZME2RXJKBVR/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK9JJZ1BT44ZME2RXJKBVR/Bad%20Idea/vote) |  [aReaSa](https://github.com/aReaSa) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [improving options?! #help](https://github.com/timgrossmann/InstaPy/issues/363) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK8RT0XS2ZQP60XRK6NVJS/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK8RT0XS2ZQP60XRK6NVJS/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK8RT0XS2ZQP60XRK6NVJS/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK8RT0XS2ZQP60XRK6NVJS/Bad%20Idea/vote) |  [ju5tis](https://github.com/ju5tis) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Programmatically Update Profile Info](https://github.com/timgrossmann/InstaPy/issues/382) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK7MYFYGX2XYM9M52XHM5T/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK7MYFYGX2XYM9M52XHM5T/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK7MYFYGX2XYM9M52XHM5T/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK7MYFYGX2XYM9M52XHM5T/Bad%20Idea/vote) |  [RobertHosking](https://github.com/RobertHosking) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Random pick of what to do](https://github.com/timgrossmann/InstaPy/issues/426) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK6YYQFYMNFGTFW0XPH4MJ/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK6YYQFYMNFGTFW0XPH4MJ/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK6YYQFYMNFGTFW0XPH4MJ/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK6YYQFYMNFGTFW0XPH4MJ/Bad%20Idea/vote) |  [just-radovan](https://github.com/just-radovan) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Media max like?](https://github.com/timgrossmann/InstaPy/issues/445) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK6DCVYHDB3RS7YBBJRNXA/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK6DCVYHDB3RS7YBBJRNXA/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK6DCVYHDB3RS7YBBJRNXA/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK6DCVYHDB3RS7YBBJRNXA/Bad%20Idea/vote) |  [cjsmith015](https://github.com/cjsmith015) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Feature Request - Track all unfollows](https://github.com/timgrossmann/InstaPy/issues/466) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK5Q33PNS09YMCV3MMKYBG/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK5Q33PNS09YMCV3MMKYBG/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK5Q33PNS09YMCV3MMKYBG/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK5Q33PNS09YMCV3MMKYBG/Bad%20Idea/vote) |  [jeffreylm](https://github.com/jeffreylm) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Feature request - Run processes asynchronously](https://github.com/timgrossmann/InstaPy/issues/471) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK4WP3PZRWPAP8PNK3HS1T/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK4WP3PZRWPAP8PNK3HS1T/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK4WP3PZRWPAP8PNK3HS1T/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK4WP3PZRWPAP8PNK3HS1T/Bad%20Idea/vote) |  [jeffreylm](https://github.com/jeffreylm) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Question - FIFO](https://github.com/timgrossmann/InstaPy/issues/524) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK4C40Z0V71A73DVKYHED9/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK4C40Z0V71A73DVKYHED9/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK4C40Z0V71A73DVKYHED9/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK4C40Z0V71A73DVKYHED9/Bad%20Idea/vote) |  [jeffreylm](https://github.com/jeffreylm) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Automatically upload photos in a given folder periodically](https://github.com/timgrossmann/InstaPy/issues/531)
+ [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK3H7XGWV2H5AD617GBK6A/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK3H7XGWV2H5AD617GBK6A/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK3H7XGWV2H5AD617GBK6A/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZK3H7XGWV2H5AD617GBK6A/Bad%20Idea/vote) | [paunocu69](https://github.com/paunocu69) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Only like a photo if it has more than X likes](https://github.com/timgrossmann/InstaPy/issues/532) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJX9HF2DDBHFJA8YZA6CB3/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJX9HF2DDBHFJA8YZA6CB3/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJX9HF2DDBHFJA8YZA6CB3/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJX9HF2DDBHFJA8YZA6CB3/Bad%20Idea/vote) |  [satiskmar](https://github.com/satiskmar) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Interact with users interacting with specific users/posts](https://github.com/timgrossmann/InstaPy/issues/632) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJSPZ7S8KYXS01RTEEM4FW/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJSPZ7S8KYXS01RTEEM4FW/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJSPZ7S8KYXS01RTEEM4FW/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJSPZ7S8KYXS01RTEEM4FW/Bad%20Idea/vote) |  [fran6will](https://github.com/fran6will) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Feature Request: Export session data to excel spreadsheet](https://github.com/timgrossmann/InstaPy/issues/634)  [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJRS9VE3TZVQZ250ASAC7T/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJRS9VE3TZVQZ250ASAC7T/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJRS9VE3TZVQZ250ASAC7T/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJRS9VE3TZVQZ250ASAC7T/Bad%20Idea/vote)  | [blakemmw](https://github.com/blakemmw) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Get Email Notification](https://github.com/timgrossmann/InstaPy/issues/639) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJR92FH9KMEV14P80D3HDH/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJR92FH9KMEV14P80D3HDH/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJR92FH9KMEV14P80D3HDH/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJR92FH9KMEV14P80D3HDH/Bad%20Idea/vote) |  [imewish](https://github.com/imewish) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Likes in Explore Page](https://github.com/timgrossmann/InstaPy/issues/659) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJQNWQ44VCXC0VEZZ4R7ST/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJQNWQ44VCXC0VEZZ4R7ST/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJQNWQ44VCXC0VEZZ4R7ST/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJQNWQ44VCXC0VEZZ4R7ST/Bad%20Idea/vote) |  [ncornejo](https://github.com/ncornejo) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Only unfollow users who don't follow me](https://github.com/timgrossmann/InstaPy/issues/695) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJN4PV201C1QK0CCWR3FDF/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJN4PV201C1QK0CCWR3FDF/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJN4PV201C1QK0CCWR3FDF/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJN4PV201C1QK0CCWR3FDF/Bad%20Idea/vote) |  [ediooo](https://github.com/ediooo) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Comment by location](https://github.com/timgrossmann/InstaPy/issues/714) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJMCCF9MBKGPS5Q5DF6DGX/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJMCCF9MBKGPS5Q5DF6DGX/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJMCCF9MBKGPS5Q5DF6DGX/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJMCCF9MBKGPS5Q5DF6DGX/Bad%20Idea/vote) |  [JCADC](https://github.com/JCADC) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Help with Docker Idea](https://github.com/timgrossmann/InstaPy/issues/739) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJKG2V3HBGBMSHEDGCVKC5/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJKG2V3HBGBMSHEDGCVKC5/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJKG2V3HBGBMSHEDGCVKC5/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJKG2V3HBGBMSHEDGCVKC5/Bad%20Idea/vote) |  [timgrossmann](https://github.com/timgrossmann) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Interact with *Language only*](https://github.com/timgrossmann/InstaPy/issues/765) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJJ7CR0DJ1DD9NH3B1P1KC/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJJ7CR0DJ1DD9NH3B1P1KC/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJJ7CR0DJ1DD9NH3B1P1KC/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJJ7CR0DJ1DD9NH3B1P1KC/Bad%20Idea/vote) |  [blakemmw](https://github.com/blakemmw) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [set_lower/upper_postlike_count](https://github.com/timgrossmann/InstaPy/issues/770) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJHJ2HHG6KXYA4Y32EJK4F/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJHJ2HHG6KXYA4Y32EJK4F/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJHJ2HHG6KXYA4Y32EJK4F/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJHJ2HHG6KXYA4Y32EJK4F/Bad%20Idea/vote) |  [uni1783](https://github.com/uni1783) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Interact with newly followed users](https://github.com/timgrossmann/InstaPy/issues/772) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJF8AF4END5DYF5375D02X/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJF8AF4END5DYF5375D02X/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJF8AF4END5DYF5375D02X/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJF8AF4END5DYF5375D02X/Bad%20Idea/vote) | [mamartins](https://github.com/mamartins) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Multiple Comments On Same Post](https://github.com/timgrossmann/InstaPy/issues/773) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJC947NYG8EXR1PV7TWSRH/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJC947NYG8EXR1PV7TWSRH/Good%20Idea/vote)[![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJC947NYG8EXR1PV7TWSRH/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJC947NYG8EXR1PV7TWSRH/Bad%20Idea/vote) | [remorses](https://github.com/remorses) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Max Comments](https://github.com/timgrossmann/InstaPy/issues/778) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJ2NDBEQ7J20C8NXS4SJ9W/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJ2NDBEQ7J20C8NXS4SJ9W/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJ2NDBEQ7J20C8NXS4SJ9W/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZJ2NDBEQ7J20C8NXS4SJ9W/Bad%20Idea/vote) | [Toonix](https://github.com/Toonix) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [Feature Dump - Interesting ideas](https://github.com/timgrossmann/InstaPy/issues/820) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZHZRQHSCE82FRT3ZQEYQAB/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZHZRQHSCE82FRT3ZQEYQAB/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZHZRQHSCE82FRT3ZQEYQAB/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZHZRQHSCE82FRT3ZQEYQAB/Bad%20Idea/vote) | [timgrossmann](https://github.com/timgrossmann) | ![low](https://i.imgur.com/NlhVqGe.png) | 0% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+| [InstaPy statistics](https://github.com/timgrossmann/InstaPy/issues/839) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZE5ZXVPA6XXZEY1JHYCTBY/Good%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZE5ZXVPA6XXZEY1JHYCTBY/Good%20Idea/vote) [![](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZE5ZXVPA6XXZEY1JHYCTBY/Bad%20Idea)](https://m131jyck4m.execute-api.us-west-2.amazonaws.com/prod/poll/01BXZE5ZXVPA6XXZEY1JHYCTBY/Bad%20Idea/vote) | [converge](https://github.com/converge) | ![high](https://i.imgur.com/Y9tr9YI.png) | 90% [![bountysource](https://i.imgur.com/sMAcaqL.png)](https://www.bountysource.com/teams/instapy) |
+
+#### Icons:
++ ![low](https://i.imgur.com/NlhVqGe.png)
++ ![medium](https://i.imgur.com/y8HJnCS.png)
++ ![high](https://i.imgur.com/Y9tr9YI.png)
++ ![bountysource](https://i.imgur.com/sMAcaqL.png)
