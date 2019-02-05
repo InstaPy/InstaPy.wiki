@@ -7,7 +7,6 @@
 
 ## [How To's](#)
 ### [Setup](#)
-[Mac OSX Setup](https://github.com/timgrossmann/InstaPy/wiki/Mac-OSX--Setup)
 
 [Windows Setup](https://github.com/timgrossmann/InstaPy/wiki/Windows-Setup)
 
